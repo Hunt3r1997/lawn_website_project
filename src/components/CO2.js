@@ -13,7 +13,7 @@ function CO2() {
   const data = {
     labels: [
       ['CO2 Saved', `${co2Saved.toLocaleString()} lbs`],
-      ['Gas Mower Would Have Emitted', `${co2Gas.toLocaleString()} lbs`],
+      ['Gas Would Have', 'Emitted', `${co2Gas.toLocaleString()} lbs`],
     ],
     datasets: [
       {
@@ -27,6 +27,7 @@ function CO2() {
 
   const options = {
     responsive: true,
+    aspectRatio: 1.2,
     plugins: {
       title: {
         display: true,
@@ -56,38 +57,15 @@ function CO2() {
   };
 
   return (
-    <div
-      style={{
-        backgroundColor: '#D3D3D3',
-        minHeight: '100vh',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: '80px 20px 20px 20px',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'row',
-          maxWidth: '1200px',
-          width: '100%',
-          gap: '40px',
-          alignItems: 'center',
-        }}
-      >
+    <div className="split-page">
+      <div className="split-container">
         {/* Left Side: Small Data Chart */}
-        <div
-          style={{
-            flex: '1',
-            display: 'flex',
-            justifyContent: 'center',
-          }}
-        >
+        <div className="split-media">
           <div
             style={{
               width: '100%',
               maxWidth: '400px',
+              boxSizing: 'border-box',
               backgroundColor: 'white',
               padding: '15px',
               borderRadius: '8px',
@@ -99,15 +77,9 @@ function CO2() {
         </div>
 
         {/* Right Side: Explanation */}
-        <div
-          style={{
-            flex: '1',
-            color: '#333',
-            textAlign: 'left',
-          }}
-        >
-          <h1 style={{ fontSize: '32px', marginBottom: '20px' }}>{YEAR} CO2 Impact</h1>
-          <p style={{ fontSize: '18px', lineHeight: '1.6' }}>
+        <div className="split-text">
+          <h1>{YEAR} CO2 Impact</h1>
+          <p>
             Data analytics is a big part of why I started Amped Up Lawn Care, so I track the numbers behind every mow. The chart shows my {YEAR} totals, added up across all of my customers. The green bar is the {co2Saved.toLocaleString()} lbs of CO2 I saved by using electric mowers. The red bar is the {co2Gas.toLocaleString()} lbs of CO2 that gas-powered mowers would have emitted mowing those same lawns. Every lawn I cut with an electric mower keeps that much more CO2 out of the air, and I’ll keep tracking it to see how far it can grow.
           </p>
         </div>
