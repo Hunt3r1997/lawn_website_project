@@ -11,13 +11,16 @@ function Header() {
         position: 'absolute',
         top: 0,
         width: '100%',
+        boxSizing: 'border-box',
         color: 'white',
       }}
     >
-      <h1 style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: '700', color: 'white', fontSize: '36px' }}>
-  Amped Up Lawn Care
-</h1>
-
+      <h1
+        className="site-title"
+        style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: '700', color: 'white' }}
+      >
+        Amped Up Lawn Care
+      </h1>
     </header>
   );
 }
