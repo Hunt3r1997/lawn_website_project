@@ -71,6 +71,66 @@ footer {
   font-family: 'Orbitron', sans-serif;
   font-size: 12px;
 }
+
+/* Shared layout for About and CO2 pages */
+.split-page {
+  background-color: #D3D3D3;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px 20px 20px;
+  box-sizing: border-box;
+}
+.split-container {
+  display: flex;
+  flex-direction: row;
+  max-width: 1200px;
+  width: 100%;
+  gap: 40px;
+  align-items: center;
+}
+.split-media {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.split-text {
+  flex: 1;
+  color: #333;
+  text-align: left;
+}
+.split-text h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+.split-text p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.site-title {
+  font-size: 36px;
+}
+
+@media (max-width: 768px) {
+  .split-page {
+    align-items: flex-start;
+    padding: 100px 16px 30px 16px;
+  }
+  .split-container {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .split-text h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  .split-text p {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 600px) {
   .buttons {
     flex-direction: column;
@@ -80,5 +140,8 @@ footer {
     font-size: 16px;
     padding: 12px 40px;
     width: 200px;
+  }
+  .site-title {
+    font-size: 22px;
   }
 }
