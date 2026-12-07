@@ -1,33 +1,25 @@
+// src/components/CO2.js
 import React from 'react';
 import { Bar } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
+const YEAR = 2026;
+const co2Saved = 1152;        // lbs saved with electric mowers (total of all customers)
+const co2Gas = co2Saved * 2;  // lbs a gas mower would have emitted
+
 function CO2() {
-  const labels = [
-    'Customer 1', 'Customer 2', 'Customer 3', 'Customer 4', 'Customer 5',
-    'Customer 6', 'Customer 7', 'Customer 8', 'Customer 9', 'Customer 10', 'Customer 11'
-  ];
-
-  const co2Saved = [144, 72, 144, 72, 144, 144, 72, 72, 72, 72, 144];
-  const co2Gas = co2Saved.map(val => val * 2);
-
   const data = {
-    labels,
+    labels: [
+      ['CO2 Saved', `${co2Saved.toLocaleString()} lbs`],
+      ['Gas Mower Would Have Emitted', `${co2Gas.toLocaleString()} lbs`],
+    ],
     datasets: [
       {
-        label: 'CO2 Saved - Electric Mower (lbs)',
-        data: co2Saved,
-        backgroundColor: '#4CAF50',
-        borderColor: '#388E3C',
-        borderWidth: 1,
-      },
-      {
-        label: 'CO2 Polluted - Gas Mower Would Have Emitted (lbs)',
-        data: co2Gas,
-        backgroundColor: '#E53935',
-        borderColor: '#B71C1C',
+        data: [co2Saved, co2Gas],
+        backgroundColor: ['#4CAF50', '#E53935'],
+        borderColor: ['#388E3C', '#B71C1C'],
         borderWidth: 1,
       },
     ],
@@ -38,75 +30,88 @@ function CO2() {
     plugins: {
       title: {
         display: true,
-        text: 'CO2 Saved (Electric) vs Gas Mower Emissions - 2025',
-        color: '#ffffff',
-        font: { size: 22, family: 'Orbitron' },
+        text: `${YEAR} CO2 Impact`,
+        color: '#333',
+        font: { size: 18, family: 'Arial, sans-serif' },
       },
+      legend: { display: false },
       tooltip: {
-        bodyFont: { family: 'Orbitron' },
-        titleFont: { family: 'Orbitron' },
         callbacks: {
-          label: function (tooltipItem) {
-            return `${tooltipItem.dataset.label}: ${tooltipItem.raw} lbs`;
-          },
-        },
-      },
-      legend: {
-        position: 'top',
-        labels: {
-          color: '#ffffff',
-          font: { family: 'Orbitron', size: 11 },
+          label: (item) => `${item.raw.toLocaleString()} lbs`,
         },
       },
     },
     scales: {
       x: {
-        title: { display: true, text: 'Customers', color: '#ffffff', font: { family: 'Orbitron' } },
-        ticks: { color: '#ffffff', font: { family: 'Orbitron', size: 10 } },
-        grid: { color: 'rgba(255,255,255,0.1)' },
+        ticks: { color: '#333', font: { family: 'Arial, sans-serif', size: 12 } },
+        grid: { display: false },
       },
       y: {
-        title: { display: true, text: 'CO2 (lbs)', color: '#ffffff', font: { family: 'Orbitron' } },
-        ticks: { color: '#ffffff', font: { family: 'Orbitron', size: 10 } },
-        grid: { color: 'rgba(255,255,255,0.1)' },
         beginAtZero: true,
+        title: { display: true, text: 'CO2 (lbs)', color: '#333', font: { family: 'Arial, sans-serif' } },
+        ticks: { color: '#333', font: { family: 'Arial, sans-serif', size: 12 } },
+        grid: { color: 'rgba(0,0,0,0.1)' },
       },
-    },
-    animation: {
-      easing: 'easeInOutQuad',
     },
   };
 
   return (
     <div
       style={{
+        backgroundColor: '#D3D3D3',
         minHeight: '100vh',
-        width: '100%',
-        backgroundColor: '#1b5e20',
         display: 'flex',
-        flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '40px 20px',
-        boxSizing: 'border-box',
-        fontFamily: 'Orbitron, sans-serif',
+        padding: '80px 20px 20px 20px',
       }}
     >
-      <h1 style={{ fontFamily: 'Orbitron, sans-serif', color: '#ffffff', marginBottom: '10px' }}>
-        2025 CO2 Impact
-      </h1>
-      <p style={{ color: '#c8e6c9', marginBottom: '30px', fontFamily: 'Orbitron, sans-serif', fontSize: '14px' }}>
-        See how much CO2 Amped Up Lawn Care saved compared to gas-powered mowers:
-      </p>
-      <div style={{ width: '100%', maxWidth: '900px' }}>
-        <Bar data={data} options={options} />
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          maxWidth: '1200px',
+          width: '100%',
+          gap: '40px',
+          alignItems: 'center',
+        }}
+      >
+        {/* Left Side: Small Data Chart */}
+        <div
+          style={{
+            flex: '1',
+            display: 'flex',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '400px',
+              backgroundColor: 'white',
+              padding: '15px',
+              borderRadius: '8px',
+              boxShadow: '0 4px 8px rgba(0,0,0,0.2)',
+            }}
+          >
+            <Bar data={data} options={options} />
+          </div>
+        </div>
+
+        {/* Right Side: Explanation */}
+        <div
+          style={{
+            flex: '1',
+            color: '#333',
+            textAlign: 'left',
+          }}
+        >
+          <h1 style={{ fontSize: '32px', marginBottom: '20px' }}>{YEAR} CO2 Impact</h1>
+          <p style={{ fontSize: '18px', lineHeight: '1.6' }}>
+            Data analytics is a big part of why I started Amped Up Lawn Care, so I track the numbers behind every mow. The chart shows my {YEAR} totals, added up across all of my customers. The green bar is the {co2Saved.toLocaleString()} lbs of CO2 I saved by using electric mowers. The red bar is the {co2Gas.toLocaleString()} lbs of CO2 that gas-powered mowers would have emitted mowing those same lawns. Every lawn I cut with an electric mower keeps that much more CO2 out of the air, and I’ll keep tracking it to see how far it can grow.
+          </p>
+        </div>
       </div>
-      <div style={{ marginTop: '30px', fontSize: '20px', fontWeight: 'bold', color: '#69f0ae', fontFamily: 'Orbitron, sans-serif' }}>
-        🌱 Total CO2 Saved in 2025: 1,152 lbs
-      </div>
-      <footer style={{ marginTop: '40px', fontSize: '12px', color: '#a5d6a7', fontFamily: 'Orbitron, sans-serif' }}>
-        © 2025 Amped Up Lawn Care. All rights reserved.
-      </footer>
     </div>
   );
 }
