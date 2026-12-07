@@ -15,7 +15,7 @@ function App() {
         <Route path="/" element={<> <Header /> <Main />  <Footer /> </>} />
         <Route path="/schedule" element={ <Schedule /> } />
         <Route path="/about" element={<> <Header /> <About /> </>} />
-        <Route path="/co2" element={<CO2 />} />
+        <Route path="/co2" element={<> <Header /> <CO2 /> </>} />
       </Routes>
     </div>
   );
