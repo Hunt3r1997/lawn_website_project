@@ -33,9 +33,6 @@ function Main() {
         <Link to="/co2">
           <button className="oval-button">CO2</button>
         </Link>
-        <Link to="/rewards">
-          <button className="oval-button">Rewards</button>
-        </Link>
         <Link to="/about">
           <button className="oval-button">About</button>
         </Link>
